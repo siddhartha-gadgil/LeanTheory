@@ -679,7 +679,7 @@ HasSubsetSum.skip 1 [2, 3] 5
     <ul class="small" style="font-size:0.66em">
       <li>How do biochemical networks keep an output fixed while totals, rates and inputs vary? A research program in chemical reaction network theory, built with the LeanTheory template.</li>
       <li class="fragment"><strong>General theorems</strong>, for every network and all positive rate constants: Shinar&ndash;Feinberg on absolute concentration robustness, the Deficiency Zero theorem with Horn&rsquo;s and Birch&rsquo;s theorems, persistence via siphons, and the determinant formula for infinitesimal homeostasis.</li>
-      <li class="fragment"><strong>Case studies</strong>: EnvZ&ndash;OmpR and IDHKP&ndash;IDH, robust for all rates; the antithetic integral-feedback motif, with perfect adaptation and stability; stochastic extinction at low copy numbers.</li>
+      <li class="fragment"><strong>Case studies</strong>: EnvZ&ndash;OmpR and IDHKP&ndash;IDH, robust for all rates; the antithetic integral-feedback motif, with perfect adaptation and stability; stochastic extinction at low copy numbers; two-site phosphorylation, with at most three steady states, monostable for every substrate amount exactly when one enzyme total is at least twice the other (at fixed rates).</li>
       <li class="fragment"><strong>Honest definitions</strong>: robustness holds vacuously with no steady state and trivially with one, so headline claims require two distinct steady states.</li>
     </ul>
     <div>
@@ -691,7 +691,7 @@ HasSubsetSum.skip 1 [2, 3] 5
       <p class="small" style="margin-top:0.8em;text-align:center"><a href="https://siddhartha-gadgil.github.io/Homeostasis/" target="_blank" rel="noopener">Website &#8599;</a> &nbsp;&middot;&nbsp; <a href="https://siddhartha-gadgil.github.io/Homeostasis/Homeostasis.html" target="_blank" rel="noopener">Slides &#8599;</a></p>
     </div>
   </div>
-  <aside class="notes">Absolute concentration robustness (ACR) in a species means all positive steady states agree in that species. The project also studies infinitesimal homeostasis, perfect adaptation, persistence and stochastic models, and treats Lean as the validity gate: a result is established only when a named theorem compiles. Lean also settled a linkage-class count in one of the EnvZ&ndash;OmpR models that a secondary source states differently. Open questions include a general ACR criterion, n-site phosphorylation, dilution bounds and low copy numbers.</aside>
+  <aside class="notes">Absolute concentration robustness (ACR) in a species means all positive steady states agree in that species. The project also studies infinitesimal homeostasis, perfect adaptation, persistence and stochastic models, and treats Lean as the validity gate: a result is established only when a named theorem compiles. Lean also settled a linkage-class count in one of the EnvZ&ndash;OmpR models that a secondary source states differently. Two-site phosphorylation is now largely settled at fixed rates: bistable, with exactly three steady states in the bistable class and the middle one unstable. Open questions include a general ACR criterion, phosphorylation with three or more sites, dilution bounds and low copy numbers.</aside>
 </section>
 
 <!-- ============================ PART 5 ============================ -->
@@ -761,13 +761,13 @@ HasSubsetSum.skip 1 [2, 3] 5
       <div class="big-number">~1,400</div>
       <p class="small" style="font-size:0.72em">lines in the domain kernel, in seven modules: force balance, vacuum fields, their differential-form versions, simplified one-dimensional plasma and heat laws, radial transport, fusion power balance.</p>
       <div class="big-number" style="margin-top:0.5em">750k+</div>
-      <p class="small" style="font-size:0.72em">lines of Lean in the library built on it, using only Lean&rsquo;s standard axioms, plus 43,435 generated certificate modules, rebuilt and axiom-checked. Each law is a hypothesis, never an axiom.</p>
+      <p class="small" style="font-size:0.72em">lines of Lean in the library built on it, using only Lean&rsquo;s standard axioms, plus about 67,000 generated certificate modules, rebuilt and axiom-checked. Each law is a hypothesis, never an axiom.</p>
     </div>
     <div style="font-size:0.85em">
       <div class="card bad fragment" style="padding:0.45em 0.8em"><h3>Force balance</h3><p>$J \times B = g$ holds for every $B$ and $J$ when $g$ is free: meaningless until $g$ is proved to be the pressure gradient.</p></div>
       <div class="card bad fragment" style="margin-top:5px;padding:0.4em 0.8em"><h3>Current-free twist</h3><p>An early C1 allowed a degenerate surface, so <em>every</em> field passed. Fixed using Amp&egrave;re&rsquo;s law; kept as a regression check.</p></div>
       <div class="card bad fragment" style="margin-top:5px;padding:0.4em 0.8em"><h3>Plasma composition</h3><p>The plasma law allowed contradictory impurity and fuel values; now regression-checked.</p></div>
-      <div class="card bad fragment" style="margin-top:5px;padding:0.4em 0.8em"><h3>Band form of C2</h3><p>It accepted a single orbit as a &ldquo;population&rdquo;: fraction one, any horizon. Caught on 25 November; fixed by fixing the inputs first (<code class="inline">BandSpec</code>), with regression theorems.</p></div>
+      <div class="card bad fragment" style="margin-top:5px;padding:0.4em 0.8em"><h3>Band form of C2</h3><p>It accepted a single orbit as a &ldquo;population&rdquo;: fraction one, any horizon. Caught on 25 November; replaced by <code class="inline">BandContract</code>, with an acceptance rule at review.</p></div>
     </div>
   </div>
 </section>
@@ -780,7 +780,7 @@ HasSubsetSum.skip 1 [2, 3] 5
       <li><strong>Lead candidate:</strong> an exact rational vacuum field of Dommaschk&rsquo;s kind, found by untrusted numerics and certified in Lean: a KAM theorem with explicit constants gives <strong>two nested embedded invariant tori</strong>, with zero net current and $|\iota| \ge 0.2386$ (C1), and a certified small deviation from quasi-axisymmetry.</li>
       <li><strong>Confinement for all time:</strong> a KAM-certified torus traps every field line starting inside it, and certain fusion alpha particles too.</li>
       <li><strong>Coils:</strong> polygonal coils keep field lines near the axis for 52 circuits; certified bounds on manufacturing errors for a test pair.</li>
-      <li><strong>Trapped particles:</strong> a general theorem that particles stay confined for time of order $1/\varepsilon^2$ on an annulus of periodic orbits. On the actual Dommaschk field, a complete local mirror-well certificate, in the generated certificate library, and a conditional first-exit theorem reduce C2, whose band form now has fixed inputs, to one stated estimate: how far the action drifts for real guiding centres.</li>
+      <li><strong>Trapped particles:</strong> a general theorem that particles stay confined for time of order $1/\varepsilon^2$ on an annulus of periodic orbits. On the actual Dommaschk field, a guiding centre born in a certified tube around one field line provably stays over it for a short stated time: about a sixth of a half bounce, at an illustrative scale.</li>
       <li><strong>Pressure:</strong> a stability gap for a plasma&ndash;vacuum interface in a periodic cylinder with a close wall, uniform in the period. On the Dommaschk tori, the proposed interface test <strong>fails</strong> at a certified point.</li>
       <li><strong>Differential forms:</strong> Lorentz orbits as Hamiltonian flows, potentials and topology, contact structures and Noether&rsquo;s theorem, built on TauCeti.</li>
     </ul>
@@ -789,7 +789,7 @@ HasSubsetSum.skip 1 [2, 3] 5
         <thead><tr><th>Clause</th><th>Lead candidate</th></tr></thead>
         <tbody>
           <tr><td class="clause">C1</td><td class="ok">verified on embedded tori, in vacuum</td></tr>
-          <tr><td class="clause">C2</td><td class="open">open: complete local mirror-well certificate on the actual field; the action-drift bound and thermal coverage remain</td></tr>
+          <tr><td class="clause">C2</td><td class="open">open: band form adopted; a short-time orbit theorem in one tube; a thermal population meeting the band form remains</td></tr>
           <tr><td class="clause">C3</td><td class="open">open: cylinder benchmark proved; interface test obstructed on the Dommaschk tori</td></tr>
           <tr><td class="clause">C4</td><td class="ok">in vacuum</td></tr>
           <tr><td class="clause">C5</td><td class="open">open: shown only on a tokamak model</td></tr>
@@ -799,7 +799,7 @@ HasSubsetSum.skip 1 [2, 3] 5
       <p class="xsmall muted">Assumptions are stated, not hidden, and graphics that are not Lean certificates are labelled as illustrative.</p>
     </div>
   </div>
-  <aside class="notes">C2 is still open, but for the first time it is reduced, on the actual Dommaschk field, to one stated dynamical estimate. A complete local mirror-well certificate covers one sector of field lines, and the first-exit theorem is conditional: a particle stays radially inside up to time T provided its action stays close to the target. What remains is coverage of all phases, a bound on how the action drifts for real guiding centres (the main conceptual step, which is research rather than more certificate computation), and the fraction of a thermal population that stays confined. The negative interface result is itself useful, as it rules out one route to finite pressure. No clause changed status for any candidate between 2 and 25 November. The burn result assumes that a solution of the transport model exists, and the standard reductions used in the stability results are listed as supplied. Grad&rsquo;s conjecture: an explicit non-symmetric equilibrium of Landreman satisfies, in Lean, the hypotheses of a counterexample.</aside>
+  <aside class="notes">C2 is still open. The earlier first-well sector on the Dommaschk field cannot carry a thermal band claim: an untrusted numerical screen shows a 10 keV guiding centre leaving its phase window in about 5&middot;10<sup>&minus;10</sup> s. The new route is a wider tube around one field line, certified slab by slab, with an orbit theorem: a guiding centre born in the tube has an orbit, stays over the tube, and its field-line label moves at most linearly in time, with explicit constants. At the illustrative scale of a 10 keV electron in 5 T over 10 m, the horizon is about 3.5&middot;10<sup>&minus;6</sup> s, about a sixth of a half bounce. This work has not yet been audited. BandContract was adopted on 28 November as the band form of C2, with an acceptance rule applied at review; the one formal instance does not meet it. What remains: a flux chart throughout the volume between the tori, a guiding-centre bound on a bounce time scale, and a thermal population meeting the band form. The negative interface result is itself useful, as it rules out one route to finite pressure. No clause changed status for any candidate between 2 and 28 November. The burn result assumes that a solution of the transport model exists, and the standard reductions used in the stability results are listed as supplied. Grad&rsquo;s conjecture: an explicit non-symmetric equilibrium of Landreman satisfies, in Lean, the hypotheses of a counterexample.</aside>
 </section>
 
 
