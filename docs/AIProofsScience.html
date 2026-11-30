@@ -382,6 +382,7 @@ theorem InfinitudeOfPrimes : ∀ n, ∃ p &gt; n, IsPrime p := by
         <li>To test a definition, use AI to generate many statements that hold <strong>if the definition is correct</strong>.</li>
         <li class="fragment">Generate them following <strong>sanity-check recipes</strong> well known to mathematicians: special cases, degenerate cases, examples and non-examples.</li>
         <li class="fragment">Being able to prove all of them greatly increases our confidence in the definition.</li>
+        <li class="fragment">The strongest challenge: <strong>discharge every hypothesis</strong> of a conditional theorem, for every case it claims to cover, not just a few tested ones.</li>
       </ul>
     </div>
 <pre class="lean fragment"><code>-- If `IsPrime` is right, all of these must be provable
@@ -411,7 +412,7 @@ theorem exists_prime_factor :                -- a characterizing property
     </div>
     <div class="viz"><canvas data-anim="gears" width="560" height="400"></canvas></div>
   </div>
-  <aside class="notes">The gears jam when the second point appears: one wrong tooth stops the whole mechanism.</aside>
+  <aside class="notes">The gears jam when the second point appears: one wrong tooth stops the whole mechanism. In the Game of Life project two errors surfaced only when separately proved statements were composed: register runs needed the activation time modulo 4 while the layout fixed it only modulo 30, and an increment certificate assumed a different control time from the layout. The honest caveat: the interlocking kernel-checked evolutions themselves were never wrong; the errors were in the hypotheses that joined them.</aside>
 </section>
 
 <section>
@@ -510,8 +511,8 @@ prove P := proof_of_P</code></pre>
 <section>
   <p class="kicker">Building theories</p>
   <h2>Lean as the validity gate</h2>
-  <p>Summaries, proof sketches, numerical experiments and conjectures are valuable, but they are <strong>not established results</strong>.</p>
-  <div class="flow wrap mt" style="justify-content:center">
+  <p class="small">Summaries, proof sketches, numerical experiments and conjectures are valuable, but they are <strong>not established results</strong>.</p>
+  <div class="flow wrap mt" style="justify-content:center;font-size:0.88em">
     <div class="box">exploratory</div><div class="arrow">&#10230;</div>
     <div class="box">stated precisely</div><div class="arrow">&#10230;</div>
     <div class="box">complete proof</div><div class="arrow">&#10230;</div>
@@ -522,7 +523,7 @@ prove P := proof_of_P</code></pre>
   <p class="small mt">Only verified results can be relied on by later work. Consequences of a conjecture may be explored, as long as the dependence is recorded. This guards against two failures of long AI runs:</p>
   <div class="cols">
     <div class="card bad fragment"><h3>Research drift</h3><p>Losing the motivating question, repeating abandoned approaches, or silently changing definitions.</p></div>
-    <div class="card bad fragment"><h3>Validity drift</h3><p>Treating a plausible argument, a sampled computation or a cited result as if it had been checked under the exact hypotheses needed.</p></div>
+    <div class="card bad fragment"><h3>Validity drift</h3><p>Treating a plausible argument, a sampled computation or a cited result as checked under the exact hypotheses needed. In the Game of Life project agents over-claimed four times; each was caught within an hour.</p></div>
   </div>
 </section>
 
@@ -670,6 +671,29 @@ HasSubsetSum.skip 1 [2, 3] 5
       <p class="small" style="margin-top:0.6em"><a href="https://siddhartha-gadgil.github.io/GameOfLife/" target="_blank" rel="noopener">Website &#8599;</a> &nbsp;&middot;&nbsp; <a href="https://siddhartha-gadgil.github.io/GameOfLife/GameOfLifeUndecidable.html" target="_blank" rel="noopener">Slides &#8599;</a></p>
     </div>
   </div>
+</section>
+
+<section>
+  <p class="kicker">Building theories</p>
+  <h2>What the discipline caught: the Game of Life</h2>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr;gap:30px">
+    <table style="font-size:0.56em">
+      <thead><tr><th>Check</th><th>What it caught</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Discharging every hypothesis</strong>, for every program</td><td class="ok">11 of the 13 serious errors: decisive</td></tr>
+        <tr><td><strong>Lean refutation theorems</strong></td><td>settled the vacuous cases; kept as regression records</td></tr>
+        <tr><td><strong>Numerical checks</strong> on Lean-exported data</td><td>usually the first signal; parts correct but unbuildable</td></tr>
+        <tr><td><strong>Kernel-checked evolutions</strong></td><td>only transcription slips, but they confined all risk to the hypotheses</td></tr>
+        <tr><td><strong>Kernel sanity checks and audits</strong></td><td>nothing after the start: the kernel was never wrong</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <div class="card bad fragment"><h3>Vacuous progress</h3><p>Four results compiled, passed the axiom audit and were reported as progress, while their hypotheses could never hold. Twice this made the headline theorem vacuous.</p></div>
+      <div class="card fragment" style="margin-top:8px"><h3>Design errors only Lean found</h3><p>Eleven exact simulations missed them: several halts break the layout, the halt cell was never reached, small register values could not be incremented, timing was fixed modulo 30 where modulo 4 mattered.</p></div>
+    </div>
+  </div>
+  <div class="callout accent fragment" style="margin-top:0.6em;margin-right:90px;font-size:0.72em">Compilation and a clean axiom audit are not evidence of content. <strong>Refuse to stop at a conditional theorem.</strong></div>
+  <aside class="notes">From an assessment of the Game of Life formalization (14 to 16 November): 121 commits, the notes and reports, the refutation files and 46 agent transcripts. No error was ever found in the kernel or in a certified evolution. The serious errors were all in the glue: hypotheses of conditional theorems, mostly over-approximations such as a box too coarse or a flight clause one generation too long. The machine itself was right on its tests, but a wrong hypothesis makes the main theorem vacuous. Simulation caught what Lean could not: components that are correct but cannot be fed by guns or reflectors, and a timing deficit. After 15 November every field was checked numerically on concrete programs before any proof work.</aside>
 </section>
 
 <section>
