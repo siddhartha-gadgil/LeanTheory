@@ -675,29 +675,6 @@ HasSubsetSum.skip 1 [2, 3] 5
 
 <section>
   <p class="kicker">Building theories</p>
-  <h2>What the discipline caught: the Game of Life</h2>
-  <div class="cols" style="grid-template-columns:1.1fr 1fr;gap:30px">
-    <table style="font-size:0.56em">
-      <thead><tr><th>Check</th><th>What it caught</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Discharging every hypothesis</strong>, for every program</td><td class="ok">11 of the 13 serious errors: decisive</td></tr>
-        <tr><td><strong>Lean refutation theorems</strong></td><td>settled the vacuous cases; kept as regression records</td></tr>
-        <tr><td><strong>Numerical checks</strong> on Lean-exported data</td><td>usually the first signal; parts correct but unbuildable</td></tr>
-        <tr><td><strong>Kernel-checked evolutions</strong></td><td>only transcription slips, but they confined all risk to the hypotheses</td></tr>
-        <tr><td><strong>Kernel sanity checks and audits</strong></td><td>nothing after the start: the kernel was never wrong</td></tr>
-      </tbody>
-    </table>
-    <div>
-      <div class="card bad fragment"><h3>Vacuous progress</h3><p>Four results compiled, passed the axiom audit and were reported as progress, while their hypotheses could never hold. Twice this made the headline theorem vacuous.</p></div>
-      <div class="card fragment" style="margin-top:8px"><h3>Design errors only Lean found</h3><p>Eleven exact simulations missed them: several halts break the layout, the halt cell was never reached, small register values could not be incremented, timing was fixed modulo 30 where modulo 4 mattered.</p></div>
-    </div>
-  </div>
-  <div class="callout accent fragment" style="margin-top:0.6em;margin-right:90px;font-size:0.64em">Compilation and a clean axiom audit are not evidence of content. <strong>Refuse to stop at a conditional theorem.</strong></div>
-  <aside class="notes">From an assessment of the Game of Life formalization (14 to 16 November): 121 commits, the notes and reports, the refutation files and 46 agent transcripts. No error was ever found in the kernel or in a certified evolution. The serious errors were all in the glue: hypotheses of conditional theorems, mostly over-approximations such as a box too coarse or a flight clause one generation too long. The machine itself was right on its tests, but a wrong hypothesis makes the main theorem vacuous. Simulation caught what Lean could not: components that are correct but cannot be fed by guns or reflectors, and a timing deficit. After 15 November every field was checked numerically on concrete programs before any proof work.</aside>
-</section>
-
-<section>
-  <p class="kicker">Building theories</p>
   <h2>Another example: homeostasis in reaction networks</h2>
   <div class="cols center" style="grid-template-columns:1.25fr 1fr;gap:34px">
     <ul class="small" style="font-size:0.66em">
@@ -827,6 +804,46 @@ HasSubsetSum.skip 1 [2, 3] 5
 </section>
 
 
+
+<section>
+  <p class="kicker">In practice</p>
+  <h2>What caught the mistakes: two projects</h2>
+  <table style="font-size:0.5em">
+    <thead><tr><th>Mechanism</th><th>Game of Life: 13 serious errors</th><th>PlasmaLean: about 40 cases</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Small kernel</strong></td><td>never wrong after the start</td><td>two corrections: one the same day, one after 10 days</td></tr>
+      <tr><td><strong>Proof challenges</strong></td><td class="ok">discharging every hypothesis: 11 of 13, decisive</td><td><span class="check">adversarial, by independent auditors, with a compiled counterexample: about 20, the main mechanism.</span> Routine sanity theorems: none</td></tr>
+      <tr><td><strong>Swiss-watch</strong></td><td>composition: timing fixed modulo 30 where modulo 4 mattered</td><td>about 6, at contact with real objects; the kernel refused a generator&rsquo;s false bound</td></tr>
+      <tr><td><strong>Formalizing informal claims</strong></td><td>design errors that eleven exact simulations missed</td><td>about 6 false claims in notes, such as an entropy identity and a subharmonicity argument read backwards</td></tr>
+      <tr><td><strong>Numerics</strong></td><td>checks on Lean-exported data: usually the first signal</td><td>certified numerics overturned an oracle&rsquo;s constants</td></tr>
+    </tbody>
+  </table>
+  <div class="callout accent fragment" style="margin-top:0.7em;margin-right:90px;font-size:0.64em">In neither project was a compiled theorem ever false. The errors lived in <strong>definitions, hypotheses, contract clauses and prose</strong>.</div>
+  <aside class="notes">Both assessments read the git history, the notes, the audit records and the agent transcripts. Game of Life: 121 commits over 14 to 16 November and 46 transcripts. PlasmaLean: 492 commits from 10 October to 26 November and nine audit records. In PlasmaLean most errors survived from a few hours to 10 days. The two kernel corrections: a transport law too strong for the real geometry, exposed when the first real instance could not be built, and a plasma law that accepted a contradictory composition, found by the strict kernel audit. The pattern that worked: an independent agent reads a definition adversarially, builds a witness the definition should reject, Lean accepts it, and the witness becomes a regression theorem. Swiss-watch catches in PlasmaLean: a fixed reference point for the poloidal angle made the target field&rsquo;s tori impossible; an interface could not represent the target field; a generator bug turned 1629/10&#8308; into 1623/10&#8308; and the Lean check failed. In the Game of Life simulation caught what Lean could not: components that are correct but cannot be fed by guns or reflectors.</aside>
+</section>
+
+<section>
+  <p class="kicker">In practice</p>
+  <h2>The blind spot: vacuity</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.05fr;gap:34px">
+    <div style="font-size:0.8em">
+      <div class="card bad"><h3>Vacuity does not jam the watch</h3><p>A clause anything satisfies turns freely.</p><p><strong>Game of Life:</strong> four results compiled, passed the axiom audit and were reported as progress, while their hypotheses could never hold. Twice the headline theorem was vacuous.</p><p><strong>PlasmaLean:</strong> clause C2&rsquo;s only instance was vacuous for over three weeks. Its band form accepted a single orbit as a &ldquo;population&rdquo;, and the sanity check written to verify it was the witness of vacuity.</p></div>
+      <div class="card bad fragment" style="margin-top:8px"><h3>Prose drifts furthest</h3><p>The PlasmaLean website listed 14 Lean declarations that did not exist, for 18 days.</p></div>
+    </div>
+    <div class="fragment">
+      <h3 style="font-size:0.8em;margin-top:0">Lessons</h3>
+      <ul class="small" style="font-size:0.66em">
+        <li>Compilation and a clean axiom audit are <strong>not evidence of content</strong>.</li>
+        <li><strong>Discharge every hypothesis</strong>: refuse to stop at a conditional theorem.</li>
+        <li>Proof challenges work when <strong>adversarial</strong>: written by an independent agent trying to break the definition, then kept as regression checks.</li>
+        <li>Contract predicates define what a claim means: treat them as <strong>kernel</strong>, small and inspected.</li>
+        <li>Compose each new clause with the <strong>real candidate</strong> early.</li>
+        <li>Distrust witnesses such as a point mass, a zero field, a particle at rest, or a horizon chosen by the prover.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Routine sanity theorems written by the author never raised an alarm in PlasmaLean, and several gave false confidence: the only non-vacuity witness for alphas confined for all time was an alpha at rest, and some differential-form checks were circular. The value lies in who writes the challenge and with what intent. In the Game of Life the vacuous cases included a box too coarse and a flight clause one generation too long; Lean refutation theorems settled them and are kept as records. Audits are not perfect: some errors survived audits, and two audit fixes introduced new overclaims that were refuted the same day by compiled counterexamples. PlasmaLean&rsquo;s headline C2 results also once rested on generated modules outside the repository, until 43,435 of them were committed and replayed.</aside>
+</section>
 
 <section data-background-color="#0b1220" class="divider" style="padding-top:150px">
   <p class="kicker">Links</p>
