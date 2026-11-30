@@ -692,7 +692,7 @@ HasSubsetSum.skip 1 [2, 3] 5
       <div class="card fragment" style="margin-top:8px"><h3>Design errors only Lean found</h3><p>Eleven exact simulations missed them: several halts break the layout, the halt cell was never reached, small register values could not be incremented, timing was fixed modulo 30 where modulo 4 mattered.</p></div>
     </div>
   </div>
-  <div class="callout accent fragment" style="margin-top:0.6em;margin-right:90px;font-size:0.72em">Compilation and a clean axiom audit are not evidence of content. <strong>Refuse to stop at a conditional theorem.</strong></div>
+  <div class="callout accent fragment" style="margin-top:0.6em;margin-right:90px;font-size:0.64em">Compilation and a clean axiom audit are not evidence of content. <strong>Refuse to stop at a conditional theorem.</strong></div>
   <aside class="notes">From an assessment of the Game of Life formalization (14 to 16 November): 121 commits, the notes and reports, the refutation files and 46 agent transcripts. No error was ever found in the kernel or in a certified evolution. The serious errors were all in the glue: hypotheses of conditional theorems, mostly over-approximations such as a box too coarse or a flight clause one generation too long. The machine itself was right on its tests, but a wrong hypothesis makes the main theorem vacuous. Simulation caught what Lean could not: components that are correct but cannot be fed by guns or reflectors, and a timing deficit. After 15 November every field was checked numerically on concrete programs before any proof work.</aside>
 </section>
 
