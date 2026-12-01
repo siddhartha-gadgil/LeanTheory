@@ -50,6 +50,6 @@ Generators must validate every emitted bound with exact rational arithmetic befo
 
 ## Report
 
-Certified quantities and margins, assumptions supplied by other theorems or law instances, arithmetic/truncation uncertainty, data uncertainty, and remaining model discrepancy. Attach the candidate's identity (data hash, definitions) to the result so a later change of the candidate cannot reuse its certificate accidentally.
+Certified quantities and margins, assumptions supplied by other theorems or law instances, arithmetic/truncation uncertainty, data uncertainty, and remaining model discrepancy. Attach the candidate's identity (data hash, definitions) to the result so a later change of the candidate cannot reuse its certificate accidentally. Commit every generated module a claim rests on and check that it replays from a cold build; evidence in a cache or a temporary directory does not support a claim.
 Update the note graph with declaration names, verification status, remaining barriers and any
 downstream notes made ready by the certificate.

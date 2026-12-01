@@ -29,7 +29,12 @@ Distinguish published theorem, formal asymptotic calculation, numerical result a
 3. Choose the weakest adequate analytic interface: algebraic identities before PDE existence; an abstract quadratic form before the full operator; a fixed domain before a moving one.
 4. State model laws as explicit hypotheses or typeclass arguments, following the kernel pattern (`OscillatorLaw` in `LeanTheory/Kernel/Example.lean`).
 5. Choose spaces, measures, boundary traces, coordinate domains and regularity. Explain any restriction in the name and docstring.
-6. List missing lemmas as a dependency graph. Keep mathematical infrastructure in reusable `Theory` modules rather than inside one design proof. When a missing lemma has no proof in the sources, work out its argument first with `try-to-prove` (choosing techniques with `proof-techniques`) rather than searching for one inside Lean.
+6. When the statement introduces a new hypothesis, structure field or contract clause, challenge
+   it adversarially as soon as it is introduced, preferably with a fresh sub-agent using
+   `examples-counterexamples`: can a degenerate or unrelated object satisfy it, and does the
+   intended object satisfy it? Check satisfiability on concrete cases computed from the Lean
+   definitions themselves (for example with `evaluate-on-server`) before building proofs on it.
+7. List missing lemmas as a dependency graph. Keep mathematical infrastructure in reusable `Theory` modules rather than inside one design proof. When a missing lemma has no proof in the sources, work out its argument first with `try-to-prove` (choosing techniques with `proof-techniques`) rather than searching for one inside Lean.
 
 Use Euclidean domains first when differential geometry would delay a useful result; add a manifold bridge through a theorem when needed. Do not assume that anticipated Sobolev, trace, differential-form, spectral or PDE APIs already exist in Mathlib.
 
@@ -41,9 +46,23 @@ Use docstrings for every definition and theorem and a module docstring describin
 
 Inspect `#print axioms` for important public results and add certificate entry points to `scripts/check_axioms.lean`; only `propext`, `Classical.choice` and `Quot.sound` are allowed.
 
+## Watch for Swiss-watch failures
+
+If the intended theorem cannot be stated with the existing definitions, an expected lemma turns out
+unprovable or false, an instance of the intended object cannot be built, or a hypothesis holds only
+for a degenerate object or holds by construction, suspect an upstream error. Record it at once in
+`notes/implementation-plan.md` as a finding against the upstream definition, law or contract
+clause and route it to `audit-domain`; do not work around it or file it only as open work on the
+downstream step.
+
 ## Preserve the theorem's meaning
 
-Recheck the informal statement against the final Lean declaration. Verify that a nonempty admissible class remains (a concrete instance, as in `LeanTheory/Sanity/Example.lean`, found with `examples-counterexamples` when it is not obvious), that the chosen norm is the advertised one, and that boundary terms and symmetry modes have not disappeared through an unjustified restriction. A result on a finite subspace must say so in its name.
+Recheck the informal statement against the final Lean declaration. Verify that a nonempty admissible class remains (a concrete instance, as in `LeanTheory/Sanity/Example.lean`, found with `examples-counterexamples` when it is not obvious; the instance must exercise the hypotheses, not meet them degenerately with a point mass, a zero field, an object at rest or a quantity the prover chooses freely), that the chosen norm is the advertised one, and that boundary terms and symmetry modes have not disappeared through an unjustified restriction. A result on a finite subspace must say so in its name.
+
+Compilation and a clean axiom audit are not evidence of content. A conditional theorem is not
+progress on the claim it serves until each hypothesis is proved for the objects the claim is about,
+for every case it covers, or at least shown satisfiable on concrete cases computed from the Lean
+definitions; until then, report it as conditional and name the open hypotheses.
 
 Update the originating note and `notes/implementation-plan.md` with source locators, declaration
 names, assumptions, compiled checks, sanity theorems, remaining dependencies, barriers and newly

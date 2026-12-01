@@ -32,7 +32,11 @@ such an attempt must still satisfy.
 4. Independently seek counterexamples: zero modes, resonances, degenerate parameters, singular points, boundary effects, large gradients, truncated modes, adversarial corners of the uncertainty set.
 5. Check an experimental counterexample against the exact definitions. A floating-point failure is evidence to investigate; an exact witness refutes the statement.
 6. If refuted, repair the claim by an interpretable hypothesis or a narrower conclusion, and record why the change is necessary.
-7. Prove the repaired theorem when possible and test useful special cases. Formalize it with
+7. If a needed statement cannot be stated with the existing definitions, or fails because of
+   them, or a definition is met only degenerately or by construction, treat it as a possible
+   upstream error (a Swiss-watch failure): record it as a finding against the upstream object in
+   `notes/implementation-plan.md` and route it to `audit-domain`, besides any downstream repair.
+8. Prove the repaired theorem when possible and test useful special cases. Formalize it with
    `formalize-theory` when the argument and prerequisites are ready; otherwise create the next
    research note or record a clearly stated obstruction.
 
@@ -51,4 +55,5 @@ comparison, counterexample attempts, difficulty, barriers, Lean readiness, desig
 next dependencies. Create new `N-*` or `Q-*` entries for substantial branches. Update
 `notes/implementation-plan.md` after every work unit, not only after successful formalization. Do
 not inflate a restricted mathematical improvement into a verified result or a claim about the
-full real-world system.
+full real-world system, and do not count a conditional theorem as progress until its hypotheses
+are proved for the intended objects or shown satisfiable on concrete cases.

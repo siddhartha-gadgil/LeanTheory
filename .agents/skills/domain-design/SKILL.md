@@ -24,6 +24,11 @@ Record, with units and sources:
 - manufacturing and measurement tolerances ‹replace: the uncertainty set›;
 - external data and their validity envelopes ‹replace: measured constants, empirical laws›.
 
+The target predicates (contract clauses) fix what the headline claims mean, so treat them as
+kernel: keep them small, document them, and have them challenged adversarially with `audit-domain`
+before counting results against them. A clause that a point mass, a zero field, an object at rest,
+an existential horizon or a free choice of the measured quantity can satisfy has no content yet.
+
 Source numerical requirements from a named study, standard or measurement. Use a symbolic envelope until such data exist; do not inherit illustrative constants from one source as universal limits.
 
 ## 2. The milestone ladder (verification levels)
@@ -43,7 +48,11 @@ Name the level a candidate has reached precisely; never round up. A generic ladd
 
 ## 3. Explore, then certify
 
-1. Choose the next achievable level for the candidate.
+1. Choose the next achievable level for the candidate. Compose each new clause with the actual
+   candidate early: as soon as a clause is defined, try to instantiate it on the current
+   candidate. A clause that cannot be instantiated, that only an unrelated or degenerate object
+   satisfies, or that the candidate meets by construction is a finding against the clause; record
+   it in `notes/implementation-plan.md` and route it to `audit-domain`.
 2. Parameterize the design with explicit units and symmetry conventions.
 3. Use theory to reduce the search space and derive sufficient conditions (`discover-theory`, `formalize-theory`). Prove a candidate sufficient condition with `try-to-prove`, and explore an open design question or a conjectured tradeoff with `explore-mathematics`. When the design is a term that must satisfy provable constraints while optimizing a figure of merit, search for it with `evolve-optimize`. Use external solvers or optimizers ‹replace: your solvers› only as candidate generators; record version-specific conventions.
 4. Optimize meaningful objectives but keep hard constraints separate: an objective penalty or its optimum is not a proof of feasibility.
@@ -84,7 +93,10 @@ Use the workstation (`Workstation.md`, `scripts/workstation/run.sh`, task script
 A milestone is done when:
 
 - the level's evidence (table in §2) is compiled with zero warnings, no `sorry`/axiom/`decide`, and only standard axioms (`#print axioms`, `scripts/check_axioms.lean`);
-- accepted and rejected fixtures show the certificate is not vacuous;
+- accepted and rejected fixtures show the certificate is not vacuous, and every clause has been
+  instantiated on the candidate itself rather than on a degenerate or unrelated object;
+- every generated module the claim rests on is committed in the repository and replays from a
+  cold build, not left in a cache or a temporary directory;
 - an assumption ledger and scope statement exist (`audit-domain`);
 - `notes/implementation-plan.md` has a dated entry: level reached, declaration names, margins, cost of the build, remaining missing certificates and the next target.
 

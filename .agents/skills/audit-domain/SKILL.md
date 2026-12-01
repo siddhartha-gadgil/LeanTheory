@@ -42,7 +42,8 @@ definitions, instances and theorems transitively affected by it.
 
 Prioritize the kernel, then audit outward through Sanity, Theory, Bridge, Certificates and Design:
 
-1. Inventory every kernel definition, law, instance and exported theorem. Map each to its source,
+1. Inventory every kernel definition, law, instance and exported theorem, and every contract
+   predicate that fixes the meaning of a headline claim: these are kernel in all but location. Map each to its source,
    model status, validity envelope, users and sanity theorems. Do not sample the kernel.
 2. Search the whole repository for `axiom`, `sorry`, `admit`, forbidden `decide` variants,
    unchecked generated facts and suspicious universal instances. Inspect any match in context.
@@ -62,10 +63,20 @@ Prioritize the kernel, then audit outward through Sanity, Theory, Bridge, Certif
    `[[lean_lib]]` in `lakefile.toml` is imported at the top of `theory_loop.lean` and
    `theory_server.lean` and listed in their `importModules` calls (the `LeanTheoryMeta` library
    reaches them through `LeanTheory`); record a missing library as a finding and fix it.
-7. Record findings by severity, corrections, affected downstream results and the audited commit in
+7. Read recent progress notes and logs for symptoms of upstream errors found while advancing the
+   theory: statements recorded as unprovable, unstatable or unsatisfiable, instances that could not
+   be built, or definitions met only degenerately or by construction. Each is a finding against the
+   upstream object even if it was filed as open work.
+8. Record findings by severity, corrections, affected downstream results and the audited commit in
    `notes/implementation-plan.md`. An unresolved kernel finding blocks claims that depend on it.
 
 After any kernel correction, re-run its sanity suite and re-audit all dependent public results.
+
+Rate vacuity by its consequences, not by whether anything has failed yet: a clause that anything
+satisfies produces no downstream failure until it is used for real, so do not rate it low on that
+ground. Audit fixes can introduce errors too: support every new or corrected claim with a compiled
+witness, as for any other claim. Check that every Lean name cited in notes, the README, slides and
+the website exists with the stated hypotheses.
 
 ## Maintain the layered architecture
 

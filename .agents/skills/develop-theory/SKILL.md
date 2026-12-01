@@ -117,6 +117,8 @@ user pauses it.
 ## Report and hand off
 
 After each work unit, distinguish compiled results, complete but unformalized arguments,
-conjectures, observations and barriers. In interactive mode, ask what to work on next and offer a
+conjectures, observations and barriers. Report a compiled conditional theorem as conditional,
+naming the hypotheses not yet proved for the intended objects, and report Swiss-watch failures as
+findings against the upstream object. In interactive mode, ask what to work on next and offer a
 short set of ready notes/goals/questions plus free-form discussion. In autonomous mode, give a
 concise progress update, name the next selected item and continue.

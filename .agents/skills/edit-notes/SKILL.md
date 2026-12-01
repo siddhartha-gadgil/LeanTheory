@@ -66,7 +66,8 @@ notes. Recording a code patch does not authorize carrying it out.
 For every new or editable note, fill in the template's metadata, including implementation status
 and evidence. Preserve the distinction between user ideas, conjectures, sources, complete proofs
 and compiled results. Only name a dependency as verified when its required declaration and
-assumptions have been checked; discussion alone cannot promote it to verified.
+assumptions have been checked; discussion alone cannot promote it to verified. Cite a Lean name
+only after checking with `rg` that it exists with the stated hypotheses.
 
 Register new notes and synchronize affected links, dependency edges and next actions in
 `notes/implementation-plan.md`. Do not rewrite protected notes' existing status or evidence to
