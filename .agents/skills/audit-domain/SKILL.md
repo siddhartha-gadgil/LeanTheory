@@ -131,8 +131,9 @@ been met. Use `examples-counterexamples` to find the degenerate case, instance, 
 adversarial witnesses; when a needed sanity theorem is mathematically non-trivial, work it out
 with `try-to-prove` before writing the Lean proof.
 
-When reviewing a claim, discharge every hypothesis of a conditional theorem, for every case it
-claims to cover, or record which remain open. Compilation and a clean axiom audit are not evidence
+When reviewing a claim, prove every hypothesis of a conditional theorem for the objects the claim
+is about, for every case it claims to cover, or record which remain open. Hypotheses that hold
+for one convenient object or a few tested cases do not support the claim. Compilation and a clean axiom audit are not evidence
 of content: a theorem whose hypotheses can never hold is not progress.
 
 For each new definition also prove characterizing properties and at least one meaningful limiting case. For each certificate format, an accepted and a rejected fixture (`initialStates_energy_le` / `initialStates_not_le_small`). Diagnose inconsistent or vacuous assumptions before proving further consequences.

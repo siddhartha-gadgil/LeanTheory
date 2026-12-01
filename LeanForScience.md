@@ -78,7 +78,7 @@ While checking definitions and statements is typically significantly easier than
 
 ### Proof Challenges
 
-To test a definition, an independent agent tries to break it: it poses statements that must hold, or must fail, if the definition is correct. Recipes well known to mathematicians guide the attack: special and degenerate cases, examples and non-examples, and vacuity - can anything at all satisfy the definition? A check written only to confirm a definition is not a challenge. Being able to prove all of them greatly increases our confidence in the definition, and each counterexample exposes an error. The strongest challenge is to discharge every hypothesis of a conditional theorem, for every case it claims to cover, not just a few tested ones.
+To test a definition, an independent agent tries to break it: it poses statements that must hold, or must fail, if the definition is correct. Recipes well known to mathematicians guide the attack: special and degenerate cases, examples and non-examples, and vacuity - can anything at all satisfy the definition? A check written only to confirm a definition is not a challenge. Being able to prove all of them greatly increases our confidence in the definition, and each counterexample exposes an error. The strongest challenge is to prove every hypothesis of a conditional theorem for every case it claims to cover, not just a few tested ones.
 
 ### Small Kernels
 

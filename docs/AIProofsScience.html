@@ -382,7 +382,7 @@ theorem InfinitudeOfPrimes : ∀ n, ∃ p &gt; n, IsPrime p := by
         <li>To test a definition, an <strong>independent agent tries to break it</strong>: it poses statements that must hold, or must fail, <strong>if the definition is correct</strong>.</li>
         <li class="fragment">Recipes well known to mathematicians guide the attack: special and degenerate cases, examples and non-examples, and <strong>vacuity</strong>: can anything at all satisfy it?</li>
         <li class="fragment">A check written only to confirm a definition is not a challenge. Each proof raises our confidence; each counterexample exposes an error.</li>
-        <li class="fragment">The strongest challenge: <strong>discharge every hypothesis</strong> of a conditional theorem, for every case it claims to cover, not just a few tested ones.</li>
+        <li class="fragment">The strongest challenge: <strong>prove every hypothesis</strong> of a conditional theorem for every case it claims to cover, not just a few tested ones.</li>
       </ul>
     </div>
 <pre class="lean fragment"><code>-- If `IsPrime` is right, all of these must be provable
@@ -812,7 +812,7 @@ HasSubsetSum.skip 1 [2, 3] 5
     <thead><tr><th>Mechanism</th><th>Game of Life: 13 serious errors</th><th>PlasmaLean: about 40 cases</th></tr></thead>
     <tbody>
       <tr><td><strong>Small kernel</strong></td><td>never wrong after the start</td><td>two corrections: one the same day, one after 10 days</td></tr>
-      <tr><td><strong>Proof challenges</strong></td><td class="ok">discharging every hypothesis: 11 of 13, decisive</td><td class="ok">by independent auditors, each confirmed by a compiled counterexample: about 20, the main mechanism</td></tr>
+      <tr><td><strong>Proof challenges</strong></td><td class="ok">proving every hypothesis for every program: 11 of 13, decisive</td><td class="ok">by independent auditors, each confirmed by a compiled counterexample: about 20, the main mechanism</td></tr>
       <tr><td><strong>Swiss-watch</strong></td><td>composition: timing fixed modulo 30 where modulo 4 mattered</td><td>about 6, at contact with real objects; the kernel refused a generator&rsquo;s false bound</td></tr>
       <tr><td><strong>Formalizing informal claims</strong></td><td>design errors that eleven exact simulations missed</td><td>about 6 false claims in notes, such as an entropy identity and a subharmonicity argument read backwards</td></tr>
       <tr><td><strong>Numerics</strong></td><td>checks on Lean-exported data: usually the first signal</td><td>certified numerics overturned an oracle&rsquo;s constants</td></tr>
@@ -834,7 +834,7 @@ HasSubsetSum.skip 1 [2, 3] 5
       <h3 style="font-size:0.8em;margin-top:0">Lessons</h3>
       <ul class="small" style="font-size:0.66em">
         <li>Compilation and a clean axiom audit are <strong>not evidence of content</strong>.</li>
-        <li><strong>Discharge every hypothesis</strong>: refuse to stop at a conditional theorem.</li>
+        <li><strong>Prove every hypothesis</strong> for every case claimed: refuse to stop at a conditional theorem.</li>
         <li>Keep proof challenges <strong>adversarial</strong>: checks written by the author to confirm a definition never raised an alarm. Keep each witness as a regression check.</li>
         <li>Contract predicates define what a claim means: treat them as <strong>kernel</strong>, small and inspected.</li>
         <li>Compose each new clause with the <strong>real candidate</strong> early.</li>

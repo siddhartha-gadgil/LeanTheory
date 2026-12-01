@@ -121,8 +121,9 @@ risk-specific adversarial check. Choose it from the law's actual hazards, not fr
 Require several when hazards are independent, and add a regression theorem for every defect found
 in any later audit. A kernel change triggers re-audit of all dependent public results.
 
-The strongest challenge to a conditional theorem is to discharge every hypothesis, for every case
-it claims to cover. Compilation and a clean axiom audit are not evidence of content: a theorem
+The strongest challenge to a conditional theorem is to prove every hypothesis for the objects the
+result is about, for every case it claims to cover. Showing that the hypotheses hold for one
+convenient object, or for a few tested cases, is not enough. Compilation and a clean axiom audit are not evidence of content: a theorem
 whose hypotheses can never hold is not progress.
 
 ## Strict audit record
