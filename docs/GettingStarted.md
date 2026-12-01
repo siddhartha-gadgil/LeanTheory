@@ -232,10 +232,12 @@ Search Mathlib and the existing project before adding infrastructure. Put model 
 as explicit hypotheses, derived mathematics in `Theory/`, domain connections in `Bridge/`, and
 exact checks in `Certificates/`.
 
-Every new law needs the sanity triad:
+Every new law needs adversarial proof challenges: statements that must hold, or must fail, if the
+law is correct, written to break it rather than to confirm it. The minimum is the sanity triad:
 
 1. a meaningful degenerate or limiting case;
-2. a concrete satisfying instance, guarding against vacuity;
+2. a concrete satisfying instance that exercises the law, guarding against vacuity (a point mass,
+   a zero field or a particle at rest may show satisfiability without content);
 3. a counterexample, showing that the law excludes something.
 
 The triad is a baseline, not sufficient audit coverage. Every kernel law or law bundle also needs

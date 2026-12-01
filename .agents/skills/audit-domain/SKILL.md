@@ -108,10 +108,17 @@ Check the corrections and contracts recorded in `00-model-contracts.md`, and add
 
 ## Required and risk-specific sanity checks
 
+Sanity checks are proof challenges, and they are adversarial. Write or review them as an
+independent reviewer trying to break the law: show that it is wrong, too strict or vacuous. A
+check written by the author only to confirm a definition is not a challenge. When the same agent
+wrote a law and its checks, have the checks reviewed adversarially by a fresh sub-agent where
+possible. Treat contract predicates, which fix what the headline claims mean, with the same care
+as kernel laws.
+
 For every new law or law bundle, prove all three:
 
 - **Degenerate case**: a limiting parameter where the law reduces to something elementary (`free_velocity_const`: with stiffness `0`, velocity is constant).
-- **Concrete instance**: an explicit model satisfying the law, so theorems about it are not vacuous (`instOscillatorLawCos`).
+- **Concrete instance**: an explicit model satisfying the law, so theorems about it are not vacuous (`instOscillatorLawCos`). The instance must exercise the law. A point mass, a zero field, a particle at rest, an existential horizon or a free choice of the quantity being measured shows only satisfiability: treat such a positive fixture as a warning sign of vacuity, not as evidence.
 - **Counterexample**: an explicit object that fails the law, so the law has content (`not_oscillatorLaw_exp`).
 
 The triad is only the baseline. For every kernel law or law bundle, also require at least one
@@ -123,6 +130,10 @@ check is expected when the law has several distinct hazards; never stop merely b
 been met. Use `examples-counterexamples` to find the degenerate case, instance, counterexample and
 adversarial witnesses; when a needed sanity theorem is mathematically non-trivial, work it out
 with `try-to-prove` before writing the Lean proof.
+
+When reviewing a claim, discharge every hypothesis of a conditional theorem, for every case it
+claims to cover, or record which remain open. Compilation and a clean axiom audit are not evidence
+of content: a theorem whose hypotheses can never hold is not progress.
 
 For each new definition also prove characterizing properties and at least one meaningful limiting case. For each certificate format, an accepted and a rejected fixture (`initialStates_energy_le` / `initialStates_not_le_small`). Diagnose inconsistent or vacuous assumptions before proving further consequences.
 

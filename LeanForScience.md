@@ -78,7 +78,7 @@ While checking definitions and statements is typically significantly easier than
 
 ### Proof Challenges
 
-To test a definition, we can generate many statements using AI that hold if the definition is correct. If these are generated following sanity check recipes well known to mathematicians, being able to prove all these greatly increases our confidence in the definitions.
+To test a definition, an independent agent tries to break it: it poses statements that must hold, or must fail, if the definition is correct. Recipes well known to mathematicians guide the attack: special and degenerate cases, examples and non-examples, and vacuity - can anything at all satisfy the definition? A check written only to confirm a definition is not a challenge. Being able to prove all of them greatly increases our confidence in the definition, and each counterexample exposes an error. The strongest challenge is to discharge every hypothesis of a conditional theorem, for every case it claims to cover, not just a few tested ones.
 
 ### Small Kernels
 
@@ -128,13 +128,13 @@ The domain kernel is different from Lean's kernel. Lean verifies the consequence
 
 ### Sanity Checks and Audits
 
-Every law in the kernel is tested by at least three proof challenges:
+Every law in the kernel faces at least three proof challenges, the minimum an adversary would try:
 
 * A **degenerate case**: for example, with zero stiffness the oscillator is a free particle.
 * A **concrete instance**: for example, $x(t) = \cos t$ is a solution. This shows the law can be satisfied, so theorems about it are not vacuously true.
 * A **counterexample**: for example, $x(t) = e^t$ is not a solution. This shows the law rules out something.
 
-This is a baseline. Further checks are chosen from the specific risks of each law, such as singularities, symmetries, conservation laws, scaling, boundary behaviour and the order of quantifiers. Every error found later becomes a permanent check.
+This is only a baseline, and the instance must be a meaningful one: a point mass, a zero field or a particle at rest may show that the law can be satisfied without showing that it has content. Reviewers then attack the specific risks of each law, such as singularities, symmetries, conservation laws, scaling, boundary behaviour and the order of quantifiers. Every error found later becomes a permanent check.
 
 Audits are strict and include old code - code is not trusted just because it compiles, or because it was written earlier. The first command in any repository runs an audit of the whole kernel before any new work begins.
 
@@ -201,7 +201,7 @@ Being non-symmetric is a consequence of these clauses, not a goal in itself. A n
 
 The domain kernel has six modules, about 900 lines in all: force balance, vacuum fields, simplified one-dimensional plasma and heat laws, radial transport and fusion power balance. Each law is a hypothesis, never an axiom. On top of this sits a library of over 600,000 lines of Lean, using only Lean's standard axioms.
 
-Audits of this kernel and the code built on it have caught real errors, which illustrate why proof challenges are needed:
+Audits of this kernel and the code built on it have caught real errors, which illustrate why proof challenges must be adversarial:
 
 * **Force balance:** the law $J \times B = g$ holds for every field $B$ and current $J$ if $g$ is unconstrained. So it means nothing until $g$ is proved to be the gradient of the pressure, and every claim using it must cite such a proof.
 * **Current-free twist:** an early version of clause C1 measured the plasma current through a surface that could be chosen to be degenerate. With this surface the current was zero for every field, so any field passed. This was caught by an audit, recorded as a permanent regression check, and fixed by measuring the current by Ampère's law.

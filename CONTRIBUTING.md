@@ -17,8 +17,8 @@ after the corresponding declaration compiles.
 
 Read the [model contracts](notes/formalization/00-model-contracts.md), then the worked example:
 the [kernel](LeanTheory/Kernel/Example.lean) (a law stated as a typeclass), its
-[sanity checks](LeanTheory/Sanity/Example.lean) (degenerate case, instance, counterexample) and
-the [bridge](LeanTheory/Bridge/Example.lean) (composition theorems). For an advertised result,
+[sanity checks](LeanTheory/Sanity/Example.lean) (adversarial proof challenges: degenerate case,
+instance, counterexample) and the [bridge](LeanTheory/Bridge/Example.lean) (composition theorems). For an advertised result,
 locate the Lean declaration and read its hypotheses before reading the proof. Distinguish an
 assumed solution from a constructed one, and a model statement from a claim about reality.
 

@@ -107,4 +107,7 @@ An important counterexample, or a supporting example that shows a definition is 
 be checked in Lean: write it in `<task>/lean/` and check it with `lake env lean`, following
 `lean-proofs`. For a kernel law, the degenerate case, concrete instance and counterexample found
 here are the natural candidates for the sanity triad in `LeanTheory/Sanity/`, added through
-`audit-domain` or `formalize-theory`.
+`audit-domain` or `formalize-theory`. Search adversarially: look for an object the definition
+should reject but accepts, and check that a satisfying instance exercises the definition rather
+than meeting it degenerately (a point mass, a zero field, a particle at rest, a horizon or
+quantity the prover may choose freely).

@@ -489,7 +489,7 @@ theorem InfinitudeOfPrimes : ∀ n, ∃ p &gt; n, IsPrime p := by
   <p class="kicker">Autonomous verification</p>
   <h2>Three principles</h2>
   <div class="cols-3 mt">
-    <div class="card fragment"><div class="big">&#127919;</div><h3>Proof challenges</h3><p>Many statements that must hold if a definition is correct. Proving them all raises our confidence in the definition.</p></div>
+    <div class="card fragment"><div class="big">&#127919;</div><h3>Proof challenges</h3><p>Adversarial tests of a definition: statements that must hold, or must fail, if it is correct, posed by an agent trying to break it.</p></div>
     <div class="card plasma fragment"><div class="big">&#9673;</div><h3>Small kernels</h3><p>The defining model of a domain is isolated in a modest amount of code, tested intensively and inspected by hand.</p></div>
     <div class="card good fragment"><div class="big">&#9881;</div><h3>Swiss-watch verification</h3><p>In an interlocking theory, errors cause failures rather than cancelling out, so the theory is largely self-correcting.</p></div>
   </div>
@@ -500,10 +500,11 @@ theorem InfinitudeOfPrimes : ∀ n, ∃ p &gt; n, IsPrime p := by
   <h2>Proof challenges</h2>
   <div class="cols center" style="grid-template-columns:1fr 1.15fr">
     <div>
-      <ul class="small">
-        <li>To test a definition, use AI to generate many statements that hold <strong>if the definition is correct</strong>.</li>
-        <li class="fragment">Generate them following <strong>sanity-check recipes</strong> well known to mathematicians: special cases, degenerate cases, examples and non-examples.</li>
-        <li class="fragment">Being able to prove all of them greatly increases our confidence in the definition.</li>
+      <ul class="small" style="font-size:0.7em">
+        <li>To test a definition, an <strong>independent agent tries to break it</strong>: it poses statements that must hold, or must fail, <strong>if the definition is correct</strong>.</li>
+        <li class="fragment">Recipes well known to mathematicians guide the attack: special and degenerate cases, examples and non-examples, and <strong>vacuity</strong>: can anything at all satisfy it?</li>
+        <li class="fragment">A check written only to confirm a definition is not a challenge. Each proof raises our confidence; each counterexample exposes an error.</li>
+        <li class="fragment">The strongest challenge: <strong>discharge every hypothesis</strong> of a conditional theorem, for every case it claims to cover, not just a few tested ones.</li>
       </ul>
     </div>
 <pre class="lean fragment"><code>-- If `IsPrime` is right, all of these must be provable
@@ -684,14 +685,14 @@ theorem exists_prime_factor :                -- a characterizing property
 <section>
   <p class="kicker">Building theories</p>
   <h2>Sanity checks and audits</h2>
-  <p class="small">Every law in the kernel is tested by at least three proof challenges. For the oscillator:</p>
+  <p class="small">Every law in the kernel faces at least three proof challenges, the minimum an adversary would try. For the oscillator:</p>
   <div class="cols-3">
     <div class="card fragment"><h3>Degenerate case</h3><p>With zero stiffness, $k = 0$, the oscillator is a free particle.</p></div>
     <div class="card good fragment"><h3>Concrete instance</h3><p>$x(t) = \cos t$ is a solution, so the law can be satisfied and theorems about it are not vacuously true.</p></div>
     <div class="card bad fragment"><h3>Counterexample</h3><p>$x(t) = e^t$ is not a solution, so the law rules something out.</p></div>
   </div>
   <ul class="small mt">
-    <li class="fragment">This is a baseline. Further checks target each law&rsquo;s risks: singularities, symmetries, conservation laws, scaling, boundary behaviour, order of quantifiers.</li>
+    <li class="fragment">This is only a baseline. Reviewers then attack each law&rsquo;s risks: singularities, symmetries, conservation laws, scaling, boundary behaviour, order of quantifiers.</li>
     <li class="fragment">Every error found later becomes a <strong>permanent check</strong>.</li>
     <li class="fragment">Audits are strict and include <strong>old code</strong>: code is not trusted just because it compiles. The first command in a repository audits the whole kernel.</li>
   </ul>

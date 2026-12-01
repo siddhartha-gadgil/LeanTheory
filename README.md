@@ -141,8 +141,9 @@ module.
   format has sanity theorems (degenerate case, instance, accepted and rejected fixtures).
 - **Strict audits include previous code.** On `start`, inventory and red-team every kernel
   declaration, run the build and axiom audit, record the audited commit, and inspect affected
-  downstream results. Every kernel law has the sanity triad plus at least one risk-specific
-  adversarial check; every discovered defect gets a compiled regression check.
+  downstream results. Every kernel law faces adversarial proof challenges, written to break it
+  rather than to confirm it: the sanity triad plus at least one risk-specific check; every
+  discovered defect gets a compiled regression check.
 
 ## Workstation workflow
 

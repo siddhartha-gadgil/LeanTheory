@@ -94,12 +94,19 @@ encoding, and says clearly that it is a kernel file.
 
 ## Sanity checks for the kernel
 
+Sanity checks are *proof challenges*, and they are adversarial: their purpose is to break a
+definition, not to confirm it. Write or review them as an independent agent trying to show that a
+law is wrong, too strict or vacuous: statements that must hold, or must fail, if the law is
+correct. A check written only to confirm a definition is not a challenge.
+
 State results that are true in the domain and prove them from the kernel definitions and laws:
 characterizing results, special and degenerate cases, and bounds. Sanity checks are an extensible
 audit suite, not a fixed checklist or a fixed number of tests. For every law provide at least
 
 * a **degenerate case** (e.g. zero stiffness gives a free particle);
-* a **concrete instance**, so the law is satisfiable and theorems about it are not vacuous;
+* a **concrete instance**, so the law is satisfiable and theorems about it are not vacuous. The
+  instance must exercise the law: a point mass, a zero field, a particle at rest, an existential
+  horizon or a free choice of the quantity being measured shows satisfiability, not content;
 * a **counterexample**: an object that is not an instance, showing the law excludes something.
 
 This triad is the required baseline. Add checks suggested by the domain and by every defect found
@@ -113,6 +120,10 @@ In addition to the triad, every kernel law or law bundle must have at least one 
 risk-specific adversarial check. Choose it from the law's actual hazards, not from a fixed quota.
 Require several when hazards are independent, and add a regression theorem for every defect found
 in any later audit. A kernel change triggers re-audit of all dependent public results.
+
+The strongest challenge to a conditional theorem is to discharge every hypothesis, for every case
+it claims to cover. Compilation and a clean axiom audit are not evidence of content: a theorem
+whose hypotheses can never hold is not progress.
 
 ## Strict audit record
 
