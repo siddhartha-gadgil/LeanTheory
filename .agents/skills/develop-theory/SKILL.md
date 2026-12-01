@@ -81,7 +81,11 @@ tightly coupled proof step, or work whose coordination cost exceeds the likely g
    specification risk, `certify-numerics` for a numerical certificate, `domain-design` for a
    candidate design, and `lean-proofs` when writing Lean.
 3. Develop, test or formalize the result. Treat failed approaches and counterexamples as useful
-   outputs and record the barrier they establish.
+   outputs and record the barrier they establish. If the expected statement cannot be stated or
+   proved, turns out false, has only a degenerate instance, or holds by construction, suspect an
+   upstream error (a Swiss-watch failure): record it at once as a finding against the upstream
+   definition, law or contract clause in `notes/implementation-plan.md`, and route it to
+   `audit-domain`, rather than filing it only as open work.
 4. Compile and audit Lean output in proportion to the claim. Record exact declaration names and
    assumptions; otherwise leave the status below verified.
 5. Update affected notes and `notes/implementation-plan.md`, including newly ready dependants.

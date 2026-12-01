@@ -369,7 +369,7 @@ theorem InfinitudeOfPrimes : ∀ n, ∃ p &gt; n, IsPrime p := by
   <div class="cols-3 mt">
     <div class="card fragment"><div class="big">&#127919;</div><h3>Proof challenges</h3><p>Adversarial tests of a definition: statements that must hold, or must fail, if it is correct, posed by an agent trying to break it.</p></div>
     <div class="card plasma fragment"><div class="big">&#9673;</div><h3>Small kernels</h3><p>In analogy with Lean&rsquo;s small kernel, we isolate the defining model of a domain in a small amount of code. Other results are verified relative to it, and the kernel itself is tested with proof challenges and inspected by hand.</p></div>
-    <div class="card good fragment"><div class="big">&#9881;</div><h3>Swiss-watch verification</h3><p>In an interlocking theory, errors cause failures rather than cancelling out, so the theory is largely self-correcting.</p></div>
+    <div class="card good fragment"><div class="big">&#9881;</div><h3>Swiss-watch verification</h3><p>In an interlocking theory, an upstream error makes later steps fail rather than cancelling out, so the theory is largely self-correcting.</p></div>
   </div>
 </section>
 
@@ -404,15 +404,16 @@ theorem exists_prime_factor :                -- a characterizing property
   <h2>Swiss-watch verification</h2>
   <div class="cols center">
     <div>
-      <ul>
-        <li>In a complex interlocking design, such as a Swiss watch or a mathematical theory, an error causes <strong>failures</strong>: jamming, or compilation errors.</li>
-        <li class="fragment" data-jam="1">A few errors are highly unlikely to cancel. Instead they cause <strong>worse failures</strong>.</li>
-        <li class="fragment">So interlocking theories built on stress-tested kernels are <strong>largely self-correcting</strong>.</li>
+      <ul class="small" style="font-size:0.7em">
+        <li>In a complex interlocking design, such as a Swiss watch or a mathematical theory, an error causes <strong>failures downstream</strong>: the watch jams.</li>
+        <li class="fragment" data-jam="1">Not just compile errors: an expected statement <strong>cannot be proved</strong>, a result <strong>cannot be stated</strong>, an instance cannot be built, a check is refused.</li>
+        <li class="fragment">These surface while trying to <strong>advance</strong> the theory, not while hunting for errors. A few errors do not cancel; they cause worse failures.</li>
+        <li class="fragment">So interlocking theories on stress-tested kernels are <strong>largely self-correcting</strong>, if each failure is traced upstream.</li>
       </ul>
     </div>
     <div class="viz"><canvas data-anim="gears" width="560" height="400"></canvas></div>
   </div>
-  <aside class="notes">The gears jam when the second point appears: one wrong tooth stops the whole mechanism. In the Game of Life project two errors surfaced only when separately proved statements were composed: register runs needed the activation time modulo 4 while the layout fixed it only modulo 30, and an increment certificate assumed a different control time from the layout. The honest caveat: the interlocking kernel-checked evolutions themselves were never wrong; the errors were in the hypotheses that joined them.</aside>
+  <aside class="notes">The gears jam when the second point appears: one wrong tooth stops the whole mechanism. The distinction from audits is intent: an audit tries to find errors, while a Swiss-watch failure appears while someone is trying to advance the theory or the design. In the Game of Life, agents asked to prove the next step found that it was false as phrased (a register value of zero could never be incremented), that the halt cell was never alive, or that a result could not be stated (register runs needed the activation time modulo 4, the layout fixed it only modulo 30). In PlasmaLean, the first real geometry could not be built under the transport law, and the target field&rsquo;s tori could not satisfy the twist clause as defined.</aside>
 </section>
 
 <section>
@@ -808,41 +809,41 @@ HasSubsetSum.skip 1 [2, 3] 5
 <section>
   <p class="kicker">In practice</p>
   <h2>What caught the mistakes: two projects</h2>
+  <p class="small" style="font-size:0.66em">Classified by intent: an <strong>audit</strong> looks for errors; a <strong>Swiss-watch</strong> failure appears while trying to advance the theory.</p>
   <table style="font-size:0.5em">
-    <thead><tr><th>Mechanism</th><th>Game of Life: 13 serious errors</th><th>PlasmaLean: about 40 cases</th></tr></thead>
+    <thead><tr><th>Mechanism</th><th>Game of Life</th><th>PlasmaLean: about 50 cases</th></tr></thead>
     <tbody>
-      <tr><td><strong>Small kernel</strong></td><td>never wrong after the start</td><td>two corrections: one the same day, one after 10 days</td></tr>
-      <tr><td><strong>Proof challenges</strong></td><td class="ok">proving every hypothesis for every program: 11 of 13, decisive</td><td class="ok">by independent auditors, each confirmed by a compiled counterexample: about 20, the main mechanism</td></tr>
-      <tr><td><strong>Swiss-watch</strong></td><td>composition: timing fixed modulo 30 where modulo 4 mattered</td><td>about 6, at contact with real objects; the kernel refused a generator&rsquo;s false bound</td></tr>
-      <tr><td><strong>Formalizing informal claims</strong></td><td>design errors that eleven exact simulations missed</td><td>about 6 false claims in notes, such as an entropy identity and a subharmonicity argument read backwards</td></tr>
-      <tr><td><strong>Numerics</strong></td><td>checks on Lean-exported data: usually the first signal</td><td>certified numerics overturned an oracle&rsquo;s constants</td></tr>
+      <tr><td><strong>Swiss-watch</strong></td><td class="ok">almost every vacuous theorem and real design error, usually within an hour or two</td><td class="ok">about 25: the largest source</td></tr>
+      <tr><td><strong>How it showed</strong></td><td>an expected step was false as phrased; the halt cell was never alive; timing could not be stated (modulo 4 needed, modulo 30 fixed); components could not be fed</td><td>an instance could not be built; a result could not be stated; a statement could not be proved; the kernel refused a false bound; a claim was contradicted</td></tr>
+      <tr><td><strong>Audits and adversarial checks</strong></td><td>kernel audits found nothing; exact runs of 11 programs passed with two defects present; one real catch, by a numerical satisfiability check</td><td>about 17, each with a compiled witness: the only reliable defence against vacuity and overclaims</td></tr>
+      <tr><td><strong>Small kernel</strong></td><td>never changed</td><td>three changes, two of them Swiss-watch catches</td></tr>
     </tbody>
   </table>
-  <div class="callout accent fragment" style="margin-top:0.7em;margin-right:90px;font-size:0.64em">In neither project was a compiled theorem ever false. The errors lived in <strong>definitions, hypotheses, contract clauses and prose</strong>.</div>
-  <aside class="notes">Both assessments read the git history, the notes, the audit records and the agent transcripts. Game of Life: 121 commits over 14 to 16 November and 46 transcripts. PlasmaLean: 492 commits from 10 October to 26 November and nine audit records. In PlasmaLean most errors survived from a few hours to 10 days. The two kernel corrections: a transport law too strong for the real geometry, exposed when the first real instance could not be built, and a plasma law that accepted a contradictory composition, found by the strict kernel audit. The pattern that worked: an independent agent reads a definition adversarially, builds a witness the definition should reject, Lean accepts it, and the witness becomes a regression theorem. Swiss-watch catches in PlasmaLean: a fixed reference point for the poloidal angle made the target field&rsquo;s tori impossible; an interface could not represent the target field; a generator bug turned 1629/10&#8308; into 1623/10&#8308; and the Lean check failed. In the Game of Life simulation caught what Lean could not: components that are correct but cannot be fed by guns or reflectors.</aside>
+  <div class="callout accent fragment" style="margin-top:0.7em;margin-right:90px;font-size:0.62em">Errors showed up mostly as reasoning about why the next statement <strong>could not be proved or stated</strong>, not as compile errors. No compiled theorem was false.</div>
+  <aside class="notes">Both assessments read the git history, the notes, the audit records and the agent transcripts, and credited each error by the task of the agent that found it. Game of Life: 121 commits over 14 to 16 November and 46 transcripts. The errors were found by agents with tasks such as &ldquo;Halt lemma for the simulator&rdquo; or &ldquo;Compose inc_step&rdquo;; one found that inc_step_of_plan was vacuous as stated. The adversarial side was weak exactly where it mattered: no adversarial challenge was aimed at a new hypothesis when it was introduced. PlasmaLean: 492 commits from 10 October to 26 November and nine audit records; about 17 of the 25 Swiss-watch cases are clean, 8 mixed with audits or untrusted numerics, and about half concern a plan or scope rather than a false claim. Kernel changes: the transport law was too strong for the first real geometry; a fixed diffusivity made every ignited configuration run away; and the strict kernel audit found that the plasma law accepted a contradictory composition. A generator bug turned 1629/10&#8308; into 1623/10&#8308; and the Lean check failed.</aside>
 </section>
 
 <section>
   <p class="kicker">In practice</p>
-  <h2>The blind spot: vacuity</h2>
+  <h2>The weak link: vacuity and escalation</h2>
   <div class="cols" style="grid-template-columns:1fr 1.05fr;gap:34px">
     <div style="font-size:0.8em">
-      <div class="card bad"><h3>Vacuity does not jam the watch</h3><p>A clause anything satisfies turns freely.</p><p><strong>Game of Life:</strong> four results compiled, passed the axiom audit and were reported as progress, while their hypotheses could never hold. Twice the headline theorem was vacuous.</p><p><strong>PlasmaLean:</strong> clause C2&rsquo;s only instance was vacuous for over three weeks. Its band form accepted a single orbit as a &ldquo;population&rdquo;, and a check written by its author to confirm it was in fact the witness of vacuity.</p></div>
-      <div class="card bad fragment" style="margin-top:8px"><h3>Prose drifts furthest</h3><p>The PlasmaLean website listed 14 Lean declarations that did not exist, for 18 days.</p></div>
+      <div class="card bad"><h3>Vacuity jams the watch only when used</h3><p><strong>Game of Life:</strong> four results compiled, passed the axiom audit and were reported as progress, while their hypotheses could never hold. Twice the headline theorem was vacuous.</p><p><strong>PlasmaLean:</strong> clause C2&rsquo;s only instance was vacuous for over three weeks, and its band form accepted a single orbit as a &ldquo;population&rdquo;.</p></div>
+      <div class="card bad fragment" style="margin-top:8px"><h3>Symptoms seen, not escalated</h3><p>On 1 November, progress work recorded C2&rsquo;s chart form as &ldquo;unsatisfiable&rdquo; and its only instance as &ldquo;vacuous&rdquo;, but filed both as open work. Audits named the defect weeks later.</p></div>
     </div>
     <div class="fragment">
       <h3 style="font-size:0.8em;margin-top:0">Lessons</h3>
-      <ul class="small" style="font-size:0.66em">
+      <ul class="small" style="font-size:0.64em">
         <li>Compilation and a clean axiom audit are <strong>not evidence of content</strong>.</li>
-        <li><strong>Prove every hypothesis</strong> for every case claimed: refuse to stop at a conditional theorem.</li>
-        <li>Keep proof challenges <strong>adversarial</strong>: checks written by the author to confirm a definition never raised an alarm. Keep each witness as a regression check.</li>
-        <li>Contract predicates define what a claim means: treat them as <strong>kernel</strong>, small and inspected.</li>
-        <li>Compose each new clause with the <strong>real candidate</strong> early.</li>
+        <li>A conditional theorem is not progress until its hypotheses are <strong>proved</strong>, or shown satisfiable on concrete cases computed from Lean&rsquo;s own definitions.</li>
+        <li>When a statement <strong>cannot be stated or proved</strong>, has only a degenerate instance, or holds by construction, record it at once as a finding against the <strong>upstream</strong> object.</li>
+        <li>Aim <strong>adversarial</strong> challenges at each new hypothesis when it is introduced; keep each witness as a regression check.</li>
+        <li>Contract predicates define what a claim means: treat them as <strong>kernel</strong>.</li>
         <li>Distrust witnesses such as a point mass, a zero field, a particle at rest, or a horizon chosen by the prover.</li>
       </ul>
     </div>
   </div>
-  <aside class="notes">Proof challenges were always meant to be adversarial. Where they lapsed into routine checks written by the author to confirm a definition, they never raised an alarm in PlasmaLean, and several gave false confidence: the only non-vacuity witness for alphas confined for all time was an alpha at rest, and some differential-form checks were circular. What matters is who writes the challenge and with what intent. In the Game of Life the vacuous cases included a box too coarse and a flight clause one generation too long; Lean refutation theorems settled them and are kept as records. Audits are not perfect: some errors survived audits, and two audit fixes introduced new overclaims that were refuted the same day by compiled counterexamples. PlasmaLean&rsquo;s headline C2 results also once rested on generated modules outside the repository, until 43,435 of them were committed and replayed.</aside>
+  <aside class="notes">Vacuity does eventually jam the watch, but only when someone tries to use the clause for real: in PlasmaLean a later note found that the band-form instance has fraction one by construction, which showed that the first fix was still insufficient. On 25 November a progress note observed that the band instance works at every regular vacuum seed, hours before the audit named the defect. The weak link was escalation, not detection. Where proof challenges lapsed into checks written by the author to confirm a definition, they never raised an alarm, and some gave false confidence: the only non-vacuity witness for alphas confined for all time was an alpha at rest. Audits are not perfect either: some errors survived audits, and two audit fixes introduced overclaims, refuted the same day by compiled counterexamples. The PlasmaLean website once listed 14 Lean declarations that did not exist, for 18 days.</aside>
 </section>
 
 <section data-background-color="#0b1220" class="divider" style="padding-top:150px">

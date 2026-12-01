@@ -491,7 +491,7 @@ theorem InfinitudeOfPrimes : ∀ n, ∃ p &gt; n, IsPrime p := by
   <div class="cols-3 mt">
     <div class="card fragment"><div class="big">&#127919;</div><h3>Proof challenges</h3><p>Adversarial tests of a definition: statements that must hold, or must fail, if it is correct, posed by an agent trying to break it.</p></div>
     <div class="card plasma fragment"><div class="big">&#9673;</div><h3>Small kernels</h3><p>The defining model of a domain is isolated in a modest amount of code, tested intensively and inspected by hand.</p></div>
-    <div class="card good fragment"><div class="big">&#9881;</div><h3>Swiss-watch verification</h3><p>In an interlocking theory, errors cause failures rather than cancelling out, so the theory is largely self-correcting.</p></div>
+    <div class="card good fragment"><div class="big">&#9881;</div><h3>Swiss-watch verification</h3><p>In an interlocking theory, an upstream error makes later steps fail rather than cancelling out, so the theory is largely self-correcting.</p></div>
   </div>
 </section>
 
@@ -551,15 +551,16 @@ theorem exists_prime_factor :                -- a characterizing property
   <h2>Swiss-watch verification</h2>
   <div class="cols center">
     <div>
-      <ul>
-        <li>In a complex interlocking design, such as a Swiss watch or a mathematical theory, an error causes <strong>failures</strong>: jamming, or compilation errors.</li>
-        <li class="fragment" data-jam="1">A few errors are highly unlikely to cancel. Instead they cause <strong>worse failures</strong>.</li>
-        <li class="fragment">So interlocking theories built on stress-tested kernels are <strong>largely self-correcting</strong>.</li>
+      <ul class="small" style="font-size:0.7em">
+        <li>In a complex interlocking design, such as a Swiss watch or a mathematical theory, an error causes <strong>failures downstream</strong>: the watch jams.</li>
+        <li class="fragment" data-jam="1">Not just compile errors: an expected statement <strong>cannot be proved</strong>, a result <strong>cannot be stated</strong>, an instance cannot be built, a check is refused.</li>
+        <li class="fragment">These surface while trying to <strong>advance</strong> the theory, not while hunting for errors. A few errors do not cancel; they cause worse failures.</li>
+        <li class="fragment">So interlocking theories on stress-tested kernels are <strong>largely self-correcting</strong>, if each failure is traced upstream.</li>
       </ul>
     </div>
     <div class="viz"><canvas data-anim="gears" width="560" height="400"></canvas></div>
   </div>
-  <aside class="notes">The gears jam when the second point appears: one wrong tooth stops the whole mechanism.</aside>
+  <aside class="notes">The gears jam when the second point appears: one wrong tooth stops the whole mechanism. The distinction from audits is intent: an audit tries to find errors, while a Swiss-watch failure appears while someone is trying to advance the theory or the design. In the Game of Life, agents asked to prove the next step found that it was false as phrased (a register value of zero could never be incremented), that the halt cell was never alive, or that a result could not be stated (register runs needed the activation time modulo 4, the layout fixed it only modulo 30). In PlasmaLean, the first real geometry could not be built under the transport law, and the target field&rsquo;s tori could not satisfy the twist clause as defined.</aside>
 </section>
 
 <!-- ============================ PART 5 ============================ -->

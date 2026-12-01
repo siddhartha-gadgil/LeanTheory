@@ -123,8 +123,20 @@ in any later audit. A kernel change triggers re-audit of all dependent public re
 
 The strongest challenge to a conditional theorem is to prove every hypothesis for the objects the
 result is about, for every case it claims to cover. Showing that the hypotheses hold for one
-convenient object, or for a few tested cases, is not enough. Compilation and a clean axiom audit are not evidence of content: a theorem
-whose hypotheses can never hold is not progress.
+convenient object, or for a few tested cases, is not enough. Compilation and a clean axiom audit
+are not evidence of content: a conditional theorem is not progress until its hypotheses are
+proved, or shown satisfiable on concrete cases computed from the Lean definitions themselves.
+
+## Swiss-watch failures
+
+In an interlocking theory an upstream error makes later steps fail. Besides compilation errors,
+such failures include an expected statement that cannot be proved or turns out false, a result or
+definition that cannot be stated properly, an instance that cannot be built, a check the kernel
+refuses, and a claim contradicted by a later computation. They appear while advancing the theory,
+not while auditing it, and in practice they catch more errors than audits do. The weak link is
+escalation: when a statement cannot be stated or proved, has only a degenerate instance, or holds
+by construction, record it at once as a finding against the upstream definition, law or contract
+clause, not only as open work on the downstream step.
 
 ## Strict audit record
 

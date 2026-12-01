@@ -86,7 +86,7 @@ Just as Lean itself has a small kernel, we can isolate the key defining model of
 
 ### Swiss-Watch Verification
 
-In a complex interlocking design, such as a swiss watch or a mathematical theory, an error will cause failures such as jamming or compilation errors. Further, a few errors are highly unlikely to cancel, but will instead result in worse failures. Thus, interlocking theories built on stress-tested kernels are largely self-correcting.
+In a complex interlocking design, such as a swiss watch or a mathematical theory, an error will cause failures downstream, such as jamming. In a theory these are not only compilation errors: an expected statement turns out not to be provable, a result or definition cannot be stated properly, an instance cannot be built, or a check is refused. Such failures surface while trying to advance the theory, not while looking for errors, which distinguishes them from audits. Further, a few errors are highly unlikely to cancel, but will instead result in worse failures. Thus, interlocking theories built on stress-tested kernels are largely self-correcting, provided each failure is traced back upstream.
 
 ## Building Theories: plug-and-play setup
 
